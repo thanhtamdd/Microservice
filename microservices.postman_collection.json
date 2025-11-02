@@ -1,0 +1,93 @@
+{
+  "info": {
+    "_postman_id": "microservices-sample",
+    "name": "Microservices Workflow",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create User",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"Nguyen Van A\",\n  \"email\": \"nguyenvana@example.com\",\n  \"password\": \"123456\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/users", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["users"] }
+      }
+    },
+    {
+      "name": "Create Product",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Vong tay phong thuy\",\n  \"description\": \"Vong tay đá phong thủy cho may mắn\",\n  \"price\": 200000.00,\n  \"stock\": 50\n}"
+        },
+        "url": { "raw": "http://localhost:5001/products", "protocol": "http", "host": ["localhost"], "port": "5001", "path": ["products"] }
+      }
+    },
+    {
+      "name": "Create Order",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": 1,\n  \"product_id\": 1,\n  \"quantity\": 2\n}"
+        },
+        "url": { "raw": "http://localhost:5002/orders", "protocol": "http", "host": ["localhost"], "port": "5002", "path": ["orders"] }
+      }
+    },
+    {
+      "name": "Create Payment",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"order_id\": 1,\n  \"amount\": 400000.00,\n  \"status\": \"paid\"\n}"
+        },
+        "url": { "raw": "http://localhost:5003/payments", "protocol": "http", "host": ["localhost"], "port": "5003", "path": ["payments"] }
+      }
+    },
+    {
+      "name": "Get Users",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:5000/users", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["users"] }
+      }
+    },
+    {
+      "name": "Get Products",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:5001/products", "protocol": "http", "host": ["localhost"], "port": "5001", "path": ["products"] }
+      }
+    },
+    {
+      "name": "Get Orders",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:5002/orders", "protocol": "http", "host": ["localhost"], "port": "5002", "path": ["orders"] }
+      }
+    },
+    {
+      "name": "Get Payments",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:5003/payments", "protocol": "http", "host": ["localhost"], "port": "5003", "path": ["payments"] }
+      }
+    }
+  ]
+}

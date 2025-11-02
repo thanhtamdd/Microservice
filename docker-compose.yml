@@ -1,0 +1,74 @@
+version: "3.9"
+
+services:
+  user_service:
+    build:
+      context: ./user_service
+      dockerfile: dockerfile
+    container_name: user_service
+    ports:
+      - "5000:5000"
+    env_file:
+      - ./user_service/.env
+    networks:
+      - micro_net
+
+  product_service:
+    build:
+      context: ./product_service
+      dockerfile: dockerfile
+    container_name: product_service
+    ports:
+      - "5001:5000"
+    env_file:
+      - ./product_service/.env
+    networks:
+      - micro_net
+
+  order_service:
+    build:
+      context: ./order_service
+      dockerfile: dockerfile
+    container_name: order_service
+    ports:
+      - "5002:5000"
+    env_file:
+      - ./order_service/.env
+    depends_on:
+      - user_service
+      - product_service
+    networks:
+      - micro_net
+
+  payment_service:
+    build:
+      context: ./payment_service
+      dockerfile: dockerfile
+    container_name: payment_service
+    ports:
+      - "5003:5000"
+    env_file:
+      - ./payment_service/.env
+    depends_on:
+      - order_service
+    networks:
+      - micro_net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: dockerfile
+    container_name: frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - user_service
+      - product_service
+      - order_service
+      - payment_service
+    networks:
+      - micro_net
+
+networks:
+  micro_net:
+    driver: bridge
